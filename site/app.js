@@ -3,6 +3,33 @@
   var API = 'https://mjrmlskblrdwfcszujhz.supabase.co/rest/v1/rpc/submit_youth_survey';
   var KEY = 'sb_publishable_SbLCVq28LycWA10T3dEFHQ_BH8U5hLY'; // public key: can only submit, never read
   var $ = function (id) { return document.getElementById(id); };
+  var TEXT = {
+    uk: {
+      anon: 'Повністю анонімно',
+      q1: 'Що тебе зараз турбує або з чим тобі важко справлятися у своєму житті?',
+      hint1: 'Спробуй коротко описати, в чому саме полягає ця трудність',
+      q2: 'Що тобі хотілося б краще зрозуміти про Бога, віру або життя?',
+      hint2: 'Можливо, є якесь питання, сумнів або ситуація, в якій тобі хотілося б розібратися',
+      own: 'Пиши своїми словами', n1: '1 з 2', n2: '2 з 2',
+      next: 'Далі', back: 'Назад', send: 'Надіслати', sending: 'Надсилаємо',
+      empty: 'Напиши відповідь хоча б на одне питання',
+      fail: 'Не вдалося надіслати. Перевір інтернет і натисни ще раз, твій текст на місці',
+      thanks: 'Дякуємо', sent: 'Твої відповіді надіслано без імені', title: 'Хочемо тебе почути | SOL Youth'
+    },
+    en: {
+      anon: 'Fully anonymous',
+      q1: 'What’s worrying you right now, or what’s been hard to deal with in your life?',
+      hint1: 'Try to describe briefly what makes it hard',
+      q2: 'What would you like to understand better about God, faith, or life?',
+      hint2: 'Maybe there’s a question, a doubt, or a situation you’d like to work through',
+      own: 'Use your own words', n1: '1 of 2', n2: '2 of 2',
+      next: 'Next', back: 'Back', send: 'Send', sending: 'Sending',
+      empty: 'Answer at least one question',
+      fail: 'It didn’t send. Check your internet and tap Send again, your text is still here',
+      thanks: 'Thank you', sent: 'Your answers were sent without your name', title: 'We want to hear you | SOL Youth'
+    }
+  };
+  var t = TEXT.en, lang = $('lang');
   var q1 = $('q1'), q2 = $('q2'), a1 = $('a1'), a2 = $('a2');
   var sheet = $('sheet'), done = $('done'), msg = $('msg'), send = $('send');
   var finePointer = matchMedia('(hover:hover) and (pointer:fine)').matches;
@@ -17,22 +44,40 @@
     window.scrollTo(0, 0);
   });
 
+  function setLanguage(code) {
+    t = TEXT[code];
+    document.documentElement.lang = code;
+    document.title = t.title;
+    document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = t[el.dataset.t]; });
+    a1.placeholder = a2.placeholder = t.own;
+    msg.textContent = '';
+  }
+
   function show(page) {
+    lang.hidden = page !== lang;
     q1.hidden = page !== q1;
     q2.hidden = page !== q2;
     page.classList.remove('enter'); void page.offsetWidth; page.classList.add('enter');
     // With a real keyboard the cursor is ready; on phones the question stays in view.
-    page.querySelector(finePointer ? 'textarea' : 'h1').focus({ preventScroll: true });
+    page.querySelector(finePointer && page !== lang ? 'textarea' : 'h1').focus({ preventScroll: true });
   }
-  if (finePointer) a1.focus({ preventScroll: true });
 
   // The browser's own back gesture moves between questions, so no text is lost.
-  history.replaceState({ q: 1 }, '');
+  history.replaceState({ q: 0 }, '');
   window.addEventListener('popstate', function (e) {
-    if (!sent) show(e.state && e.state.q === 2 ? q2 : q1);
+    if (!sent) show([lang, q1, q2][(e.state && e.state.q) || 0]);
+  });
+  lang.querySelectorAll('button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      setLanguage(b.dataset.lang);
+      history.pushState({ q: 1 }, '');
+      show(q1);
+    });
   });
   $('next').addEventListener('click', function () { history.pushState({ q: 2 }, ''); show(q2); });
-  $('back').addEventListener('click', function () { history.back(); });
+  document.querySelectorAll('[data-back]').forEach(function (b) {
+    b.addEventListener('click', function () { history.back(); });
+  });
   a2.addEventListener('input', function () { msg.textContent = ''; });
 
   function finish() {
@@ -80,7 +125,7 @@
     sheet.hidden = true;
     done.hidden = false;
     sheet.parentNode.parentNode.classList.add('sent');
-    document.title = 'Thank you | SOL Youth';
+    document.title = t.thanks + ' | SOL Youth';
     [].slice.call(done.children, 1).forEach(function (el, i) {
       if (!calm && el.animate) el.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }],
         { duration: 400, delay: 240 + i * 60, easing: EASE, fill: 'backwards' });
@@ -92,13 +137,13 @@
     e.preventDefault();
     if (send.disabled || q2.hidden) return;
     if (!a1.value.trim() && !a2.value.trim()) {
-      msg.textContent = 'Answer at least one question';
+      msg.textContent = t.empty;
       a2.focus();
       return;
     }
     msg.textContent = '';
     send.disabled = true;
-    send.textContent = 'Sending';
+    send.textContent = t.sending;
     var ctl = new AbortController();
     var timer = setTimeout(function () { ctl.abort(); }, 20000);
     fetch(API, {
@@ -111,9 +156,9 @@
       finish();
     }).catch(function () {
       if (sent) return;
-      msg.textContent = 'It didn’t send. Check your internet and tap Send again, your text is still here';
+      msg.textContent = t.fail;
       send.disabled = false;
-      send.textContent = 'Send';
+      send.textContent = t.send;
     }).then(function () { clearTimeout(timer); });
   });
 })();
