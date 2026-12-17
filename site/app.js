@@ -55,6 +55,7 @@
 
   function show(page) {
     lang.hidden = page !== lang;
+    sheet.hidden = page === lang;
     q1.hidden = page !== q1;
     q2.hidden = page !== q2;
     page.classList.remove('enter'); void page.offsetWidth; page.classList.add('enter');

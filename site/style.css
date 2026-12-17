@@ -32,15 +32,14 @@ main{position:relative;display:flex;flex:1;min-height:0}
 
 /* The sheet is the input: nothing boxed inside it */
 .sheet{display:flex;flex:1;min-width:0;background:var(--paper);color:var(--text);border-radius:4px;box-shadow:0 1px 2px rgba(13,32,70,.2),0 16px 32px rgba(13,32,70,.24)}
-/* Language: the sheet is split in two, each half is the button */
-.langs{display:flex;flex:1;flex-direction:column;min-width:0}
-.langs button{display:flex;flex:1;align-items:center;justify-content:space-between;height:auto;padding:0 20px;border-radius:4px;background:transparent;color:var(--ink);text-align:left}
-.langs button+button{border-top:1px solid var(--rule);border-radius:0 0 4px 4px}
-.langs b{display:block;font-size:32px;font-weight:500;line-height:40px;letter-spacing:-.01em}
-.langs small{display:block;margin-top:4px;font-size:16px;font-weight:400;color:var(--text-2)}
-.langs button:active{background:var(--paper-2);transform:none}
-.langs button:focus-visible{outline-offset:-4px}
-.langs svg{flex:none}
+/* Language: opens the survey the way the thank-you page closes it */
+.langs{display:flex;flex:1;flex-direction:column;min-width:0;padding:0 8px}
+.langs h1{margin:auto 0;font-size:40px;line-height:44px;letter-spacing:-.02em}
+.langs h1 span{display:block;text-wrap:balance}
+.langs h1 span+span{margin-top:16px;color:#C9DAF7}
+.pick{display:flex;flex:none;flex-direction:column;gap:12px;padding-bottom:12px}
+.pick button{height:64px;background:#fff;color:var(--ink);font-size:20px;box-shadow:0 1px 2px rgba(13,32,70,.2),0 10px 24px rgba(13,32,70,.24)}
+.pick button:focus-visible{outline-color:#fff}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .page{display:flex;flex:1;flex-direction:column;min-width:0;padding:24px 20px 16px}
 .page h1{font-size:24px;line-height:30px}
@@ -50,17 +49,18 @@ textarea{flex:1;width:100%;min-height:calc(var(--line)*2);margin-top:20px;paddin
   background:repeating-linear-gradient(transparent 0 31px,var(--rule) 31px 32px) 0 -4px/100% 100% local;scrollbar-color:var(--rule) transparent}
 textarea:focus{--rule:#92B4EC} /* focus: the lines take the brand blue */
 textarea::placeholder{color:var(--muted);opacity:1}
-.foot{display:flex;flex:none;align-items:center;gap:8px;margin-top:16px}
+.foot{display:flex;flex:none;align-items:center;gap:12px;margin-top:16px}
 .count{margin-right:auto;color:var(--text-2);font-variant-numeric:tabular-nums}
 .msg{margin-top:12px;color:var(--bad);font-weight:500}
 .msg:empty{display:none}
 
-button{height:48px;padding:0 24px;border:0;border-radius:10px;font:500 16px/24px Onest,system-ui,sans-serif;cursor:pointer;touch-action:manipulation;
+/* Buttons: round like on solsacramento.com */
+button{height:52px;padding:0 28px;border:0;border-radius:32px;font:600 17px/24px Onest,system-ui,sans-serif;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
   transition:background-color .15s var(--ease),transform .15s var(--ease)}
-.main{min-width:104px;background:var(--ink);color:#fff}
-.quiet{padding:0 16px;background:transparent;color:var(--text-2)}
-@media(hover:hover){.main:hover{background:var(--ink-press)}.quiet:hover,.langs button:hover{background:var(--paper-2)}}
-button:active{transform:scale(.98)}
+.main{min-width:128px;background:var(--ink);color:#fff;box-shadow:0 1px 2px rgba(13,32,70,.2),0 6px 16px rgba(59,106,193,.28)}
+.quiet{display:grid;flex:none;width:52px;padding:0;place-items:center;background:#E8F0FD;color:var(--ink)}
+@media(hover:hover){.main:hover{background:var(--ink-press)}.quiet:hover{background:#D8E5FB}.pick button:hover{background:var(--paper-2)}}
+button:active{transform:scale(.97)}
 button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 button[disabled]{background:var(--ink-press);cursor:progress}
 .enter{animation:enter .32s var(--ease)}
@@ -85,14 +85,18 @@ button[disabled]{background:var(--ink-press);cursor:progress}
   .app{justify-content:center;padding-bottom:56px}
   main{flex:0 1 616px}
   .page{padding:40px 40px 32px}
-  .langs button{padding:0 40px}
-  .langs b{font-size:40px;line-height:48px}
+  .langs{justify-content:center}
+  .langs h1{margin:0 0 48px;font-size:56px;line-height:60px;letter-spacing:-.03em}
+  .pick{flex-direction:row}
+  .pick button{flex:1}
   .page h1{font-size:32px;line-height:40px;letter-spacing:-.01em}
   .done h1{font-size:56px;line-height:60px;letter-spacing:-.03em}
 }
 /* Phone keyboard open: keep question, writing and button all in reach */
 @media(max-height:480px){
   header{height:40px}
+  .langs h1{font-size:28px;line-height:32px}
+  .pick button{height:52px}
   .page{padding:16px 20px 12px}
   .page h1{font-size:20px;line-height:26px}
   .hint{margin-top:4px}
