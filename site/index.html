@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>We want to hear you | SOL Youth</title>
+<meta name="description" content="Two questions, fully anonymous">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#3B6AC1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src https://mjrmlskblrdwfcszujhz.supabase.co; base-uri 'none'; form-action 'none'">
+<meta property="og:type" content="website">
+<meta property="og:title" content="We want to hear you">
+<meta property="og:description" content="Two questions, fully anonymous">
+<meta property="og:image" content="https://sol-survey.onrender.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header>
+    <p class="name">SOL Youth</p>
+    <p class="anon">Fully anonymous</p>
+  </header>
+
+  <main>
+    <form id="sheet" class="sheet" novalidate>
+      <section id="q1" class="page">
+        <h1 id="l1" tabindex="-1">What’s worrying you right now, or what’s been hard to deal with in your life?</h1>
+        <p id="h1" class="hint">Try to describe briefly what makes it hard</p>
+        <textarea id="a1" aria-labelledby="l1" aria-describedby="h1" maxlength="4000" autocomplete="off" placeholder="Use your own words"></textarea>
+        <div class="foot">
+          <p class="count">1 of 2</p>
+          <button type="button" class="main" id="next">Next</button>
+        </div>
+      </section>
+      <section id="q2" class="page" hidden>
+        <h1 id="l2" tabindex="-1">What would you like to understand better about God, faith, or life?</h1>
+        <p id="h2" class="hint">Maybe there’s a question, a doubt, or a situation you’d like to work through</p>
+        <textarea id="a2" aria-labelledby="l2" aria-describedby="h2" maxlength="4000" autocomplete="off" placeholder="Use your own words"></textarea>
+        <p id="msg" class="msg" role="alert"></p>
+        <div class="foot">
+          <p class="count">2 of 2</p>
+          <button type="button" class="quiet" id="back">Back</button>
+          <button type="submit" class="main" id="send">Send</button>
+        </div>
+      </section>
+    </form>
+
+    <section id="done" class="done" hidden>
+      <div class="note" aria-hidden="true"></div>
+      <h1 tabindex="-1">Thank you</h1>
+      <p>Your answers were sent without your name</p>
+    </section>
+    <noscript><p>Turn on JavaScript in your browser to answer</p></noscript>
+  </main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

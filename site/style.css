@@ -1,0 +1,90 @@
+/* World: a sheet from a school notebook, folded and passed on.
+   SOL Church blue cover, white paper, ink in the same blue. Spacing on a 4px grid. */
+@font-face{font-family:Onest;src:url(fonts/onest-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Onest;src:url(fonts/onest-cyrillic-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+2116}
+
+:root{
+  /* solsacramento.com: primary #4982E0, its deeper card shade #3B6AC1, surface #F1F6FF, text #1C1C1C.
+     White text needs the deeper shade to stay readable (5.3:1 against 3.9:1). */
+  --brand:#4982E0; --cover:#3B6AC1; --on-cover:#FFFFFF; --on-cover-2:#F1F6FF;
+  --paper:#FFFFFF; --paper-2:#F1F6FF; --rule:#DAE4F4;
+  --text:#1C1C1C; --text-2:#4D596E; --muted:#616E86;
+  --ink:#3B6AC1; --ink-press:#2F589F;
+  --bad:#B3261E;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --line:32px;
+}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html{background:var(--cover);-webkit-text-size-adjust:100%}
+body{background:var(--cover);color:var(--on-cover);font:400 16px/24px Onest,system-ui,sans-serif;overscroll-behavior-y:none}
+::selection{background:#CFE0FA;color:var(--text)}
+h1{font-weight:500;text-wrap:balance;outline:none}
+p{text-wrap:pretty}
+
+.app{display:flex;flex-direction:column;width:100%;max-width:672px;min-height:400px;height:var(--app,100vh);margin:0 auto;
+  padding:env(safe-area-inset-top) 12px calc(12px + env(safe-area-inset-bottom))}
+@supports(height:100dvh){.app{height:var(--app,100dvh)}}
+header{display:flex;flex:none;justify-content:space-between;align-items:center;height:56px;padding:0 8px}
+.name{font-size:18px;font-weight:600}
+.anon{color:var(--on-cover-2)}
+main{position:relative;display:flex;flex:1;min-height:0}
+
+/* The sheet is the input: nothing boxed inside it */
+.sheet{display:flex;flex:1;min-width:0;background:var(--paper);color:var(--text);border-radius:4px;box-shadow:0 1px 2px rgba(13,32,70,.2),0 16px 32px rgba(13,32,70,.24)}
+.page{display:flex;flex:1;flex-direction:column;min-width:0;padding:24px 20px 16px}
+.page h1{font-size:24px;line-height:30px}
+.hint{margin-top:8px;color:var(--text-2)}
+textarea{flex:1;width:100%;min-height:calc(var(--line)*2);margin-top:20px;padding:0;border:0;border-radius:0;outline:0;resize:none;
+  color:var(--ink);caret-color:var(--brand);font:400 18px/var(--line) Onest,system-ui,sans-serif;
+  background:repeating-linear-gradient(transparent 0 31px,var(--rule) 31px 32px) 0 -4px/100% 100% local;scrollbar-color:var(--rule) transparent}
+textarea:focus{--rule:#92B4EC} /* focus: the lines take the brand blue */
+textarea::placeholder{color:var(--muted);opacity:1}
+.foot{display:flex;flex:none;align-items:center;gap:8px;margin-top:16px}
+.count{margin-right:auto;color:var(--text-2);font-variant-numeric:tabular-nums}
+.msg{margin-top:12px;color:var(--bad);font-weight:500}
+.msg:empty{display:none}
+
+button{height:48px;padding:0 24px;border:0;border-radius:10px;font:500 16px/24px Onest,system-ui,sans-serif;cursor:pointer;touch-action:manipulation;
+  transition:background-color .15s var(--ease),transform .15s var(--ease)}
+.main{min-width:104px;background:var(--ink);color:#fff}
+.quiet{padding:0 16px;background:transparent;color:var(--text-2)}
+@media(hover:hover){.main:hover{background:var(--ink-press)}.quiet:hover{background:var(--paper-2)}}
+button:active{transform:scale(.98)}
+button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+button[disabled]{background:var(--ink-press);cursor:progress}
+.enter{animation:enter .32s var(--ease)}
+@keyframes enter{from{opacity:0;transform:translateY(8px)}}
+
+/* Fold: the one authored moment. JS places .fold exactly over the sheet. */
+.fold{position:absolute;inset:0;z-index:2;perspective:1400px;transform-origin:0 0}
+.fold i{position:absolute;left:0;width:100%;height:33.34%;background:var(--paper);transform-style:preserve-3d}
+.fold .mid{top:33.33%}
+.fold .low{top:66.66%;transform-origin:50% 0}
+.fold .top{top:0;transform-origin:50% 100%}
+
+.done{display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;padding:24px 8px 96px;text-align:center}
+.sent .anon{display:none}
+.app.sent{height:auto;min-height:100vh;min-height:var(--app,100dvh)}
+.note{position:relative;width:120px;height:80px;margin-bottom:32px;border-radius:2px;background:#E1E9F6;box-shadow:0 1px 2px rgba(13,32,70,.24),0 12px 20px rgba(13,32,70,.28);transform:rotate(-4deg)}
+.note::before{content:"";position:absolute;inset:0 0 22px;border-radius:2px;background:#fff;box-shadow:0 2px 3px rgba(13,32,70,.28)}
+.done h1{font-size:40px;line-height:44px;letter-spacing:-.02em}
+.done h1+p{margin-top:12px;font-size:18px;line-height:28px;color:var(--on-cover-2)}
+
+@media(min-width:720px){
+  .app{justify-content:center;padding-bottom:56px}
+  main{flex:0 1 616px}
+  .page{padding:40px 40px 32px}
+  .page h1{font-size:32px;line-height:40px;letter-spacing:-.01em}
+  .done h1{font-size:56px;line-height:60px;letter-spacing:-.03em}
+}
+/* Phone keyboard open: keep question, writing and button all in reach */
+@media(max-height:480px){
+  header{height:40px}
+  .page{padding:16px 20px 12px}
+  .page h1{font-size:20px;line-height:26px}
+  .hint{margin-top:4px}
+  textarea{margin-top:12px}
+  .foot{margin-top:8px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
