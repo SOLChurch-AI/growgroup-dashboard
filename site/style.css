@@ -1,24 +1,25 @@
-/* World: a sheet from a school notebook, folded and passed on.
-   SOL Church blue cover, white paper, ink in the same blue. Spacing on a 4px grid. */
+/* World: a note written on cream paper and posted like a Christmas card.
+   Colours from SOL's "Come home for Christmas" series: pine green, cream, stamp red. 4px grid. */
+@font-face{font-family:Script;src:url(fonts/corinthia-latin-700-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Didone;src:url(fonts/antic-didone-latin-400-normal.woff2) format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Didone;font-style:normal;src:url(fonts/cormorant-garamond-cyrillic-500-italic.woff2) format("woff2");font-display:swap;unicode-range:U+0400-045F,U+0490-0491}
 @font-face{font-family:Onest;src:url(fonts/onest-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
 @font-face{font-family:Onest;src:url(fonts/onest-cyrillic-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+2116}
 
 :root{
-  /* solsacramento.com: primary #4982E0, its deeper card shade #3B6AC1, surface #F1F6FF, text #1C1C1C.
-     White text needs the deeper shade to stay readable (5.3:1 against 3.9:1). */
-  --brand:#4982E0; --cover:#3B6AC1; --on-cover:#FFFFFF; --on-cover-2:#F1F6FF;
-  --paper:#FFFFFF; --paper-2:#F1F6FF; --rule:#DAE4F4;
-  --text:#1C1C1C; --text-2:#4D596E; --muted:#616E86;
-  --ink:#3B6AC1; --ink-press:#2F589F;
-  --bad:#B3261E;
+  --cover:#1D372A; --on-cover:#F2EBDF; --on-cover-2:#D8CDBB;
+  --paper:#F7F1E6; --paper-2:#EFE5D6; --rule:#E2D4BF;
+  --text:#1C2A22; --text-2:#4F5A53; --muted:#6A6E66;
+  --ink:#1D372A; --red:#9E2124; --red-press:#83181B;
+  --bad:#A3201F;
   --ease:cubic-bezier(.22,1,.36,1);
   --line:32px;
 }
 *{box-sizing:border-box;margin:0}
 [hidden]{display:none!important}
-html{background:var(--cover);-webkit-text-size-adjust:100%}
-body{background:var(--cover);color:var(--on-cover);font:400 16px/24px Onest,system-ui,sans-serif;overscroll-behavior-y:none}
-::selection{background:#CFE0FA;color:var(--text)}
+html{background:var(--cover) url(paper.jpg);-webkit-text-size-adjust:100%}
+body{background:var(--cover) url(paper.jpg);color:var(--on-cover);font:400 16px/24px Onest,system-ui,sans-serif;overscroll-behavior-y:none}
+::selection{background:#EBCFCB;color:var(--text)}
 h1{font-weight:500;text-wrap:balance;outline:none}
 p{text-wrap:pretty}
 
@@ -31,23 +32,26 @@ header{display:flex;flex:none;justify-content:space-between;align-items:center;h
 main{position:relative;display:flex;flex:1;min-height:0}
 
 /* The sheet is the input: nothing boxed inside it */
-.sheet{display:flex;flex:1;min-width:0;background:var(--paper);color:var(--text);border-radius:4px;box-shadow:0 1px 2px rgba(13,32,70,.2),0 16px 32px rgba(13,32,70,.24)}
+.sheet{display:flex;flex:1;min-width:0;background:var(--paper);color:var(--text);border-radius:4px;box-shadow:0 1px 2px rgba(6,18,12,.2),0 16px 32px rgba(6,18,12,.24)}
 /* Language: opens the survey the way the thank-you page closes it */
 .langs{display:flex;flex:1;flex-direction:column;min-width:0;padding:0 8px}
 .langs h1{margin:auto 0;font-size:40px;line-height:44px;letter-spacing:-.02em}
 .langs h1 span{display:block;text-wrap:balance}
-.langs h1 span+span{margin-top:16px;color:#C9DAF7}
+.langs h1{font-family:Didone,serif;font-weight:400;text-align:center}
+.langs h1 i{display:block;font:700 1.25em/1 Script;margin-bottom:-.08em}
+.langs h1 [lang=en]{font-size:1.25em;letter-spacing:.01em;line-height:1}
+.langs h1 span+span{margin-top:24px;font-style:italic;font-size:.8em;color:var(--on-cover-2)}
 .pick{display:flex;flex:none;flex-direction:column;gap:12px;padding-bottom:12px}
-.pick button{height:64px;background:#fff;color:var(--ink);font-size:20px;box-shadow:0 1px 2px rgba(13,32,70,.2),0 10px 24px rgba(13,32,70,.24)}
+.pick button{height:64px;background:var(--paper);color:var(--ink);font-size:20px;box-shadow:0 1px 2px rgba(6,18,12,.2),0 10px 24px rgba(6,18,12,.24)}
 .pick button:focus-visible{outline-color:#fff}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .page{display:flex;flex:1;flex-direction:column;min-width:0;padding:24px 20px 16px}
 .page h1{font-size:24px;line-height:30px}
 .hint{margin-top:8px;color:var(--text-2)}
 textarea{flex:1;width:100%;min-height:calc(var(--line)*2);margin-top:20px;padding:0;border:0;border-radius:0;outline:0;resize:none;
-  color:var(--ink);caret-color:var(--brand);font:400 18px/var(--line) Onest,system-ui,sans-serif;
+  color:var(--ink);caret-color:var(--red);font:400 18px/var(--line) Onest,system-ui,sans-serif;
   background:repeating-linear-gradient(transparent 0 31px,var(--rule) 31px 32px) 0 -4px/100% 100% local;scrollbar-color:var(--rule) transparent}
-textarea:focus{--rule:#92B4EC} /* focus: the lines take the brand blue */
+textarea:focus{--rule:#D7A9A3} /* focus: the lines take the stamp red */
 textarea::placeholder{color:var(--muted);opacity:1}
 .foot{display:flex;flex:none;align-items:center;gap:12px;margin-top:16px}
 .count{margin-right:auto;color:var(--text-2);font-variant-numeric:tabular-nums}
@@ -57,12 +61,12 @@ textarea::placeholder{color:var(--muted);opacity:1}
 /* Buttons: round like on solsacramento.com */
 button{height:52px;padding:0 28px;border:0;border-radius:32px;font:600 17px/24px Onest,system-ui,sans-serif;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
   transition:background-color .15s var(--ease),transform .15s var(--ease)}
-.main{min-width:128px;background:var(--ink);color:#fff;box-shadow:0 1px 2px rgba(13,32,70,.2),0 6px 16px rgba(59,106,193,.28)}
-.quiet{display:grid;flex:none;width:52px;padding:0;place-items:center;background:#E8F0FD;color:var(--ink)}
-@media(hover:hover){.main:hover{background:var(--ink-press)}.quiet:hover{background:#D8E5FB}.pick button:hover{background:var(--paper-2)}}
+.main{min-width:128px;background:var(--red);color:#fff;box-shadow:0 1px 2px rgba(6,18,12,.2),0 6px 16px rgba(158,33,36,.28)}
+.quiet{display:grid;flex:none;width:52px;padding:0;place-items:center;background:var(--paper-2);color:var(--red)}
+@media(hover:hover){.main:hover{background:var(--red-press)}.quiet:hover{background:#E6D8C4}.pick button:hover{background:var(--paper-2)}}
 button:active{transform:scale(.97)}
-button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-button[disabled]{background:var(--ink-press);cursor:progress}
+button:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+button[disabled]{background:var(--red-press);cursor:progress}
 .enter{animation:enter .32s var(--ease)}
 @keyframes enter{from{opacity:0;transform:translateY(8px)}}
 
@@ -76,9 +80,9 @@ button[disabled]{background:var(--ink-press);cursor:progress}
 .done{display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;padding:24px 8px 96px;text-align:center}
 .sent .anon{display:none}
 .app.sent{height:auto;min-height:100vh;min-height:var(--app,100dvh)}
-.note{position:relative;width:120px;height:80px;margin-bottom:32px;border-radius:2px;background:#E1E9F6;box-shadow:0 1px 2px rgba(13,32,70,.24),0 12px 20px rgba(13,32,70,.28);transform:rotate(-4deg)}
-.note::before{content:"";position:absolute;inset:0 0 22px;border-radius:2px;background:#fff;box-shadow:0 2px 3px rgba(13,32,70,.28)}
-.done h1{font-size:40px;line-height:44px;letter-spacing:-.02em}
+.note{position:relative;width:120px;height:80px;margin-bottom:32px;border-radius:2px;background:#E4D8C5;box-shadow:0 1px 2px rgba(6,18,12,.24),0 12px 20px rgba(6,18,12,.28);transform:rotate(-4deg)}
+.note::before{content:"";position:absolute;inset:0 0 22px;border-radius:2px;background:var(--paper);box-shadow:0 2px 3px rgba(6,18,12,.28)}
+.done h1{font:400 56px/1 Didone,serif;letter-spacing:.01em}
 .done h1+p{margin-top:12px;font-size:18px;line-height:28px;color:var(--on-cover-2)}
 
 @media(min-width:720px){
@@ -86,16 +90,16 @@ button[disabled]{background:var(--ink-press);cursor:progress}
   main{flex:0 1 616px}
   .page{padding:40px 40px 32px}
   .langs{justify-content:center}
-  .langs h1{margin:0 0 48px;font-size:56px;line-height:60px;letter-spacing:-.03em}
+  .langs h1{margin:0 0 56px;font-size:64px;line-height:1}
   .pick{flex-direction:row}
   .pick button{flex:1}
   .page h1{font-size:32px;line-height:40px;letter-spacing:-.01em}
-  .done h1{font-size:56px;line-height:60px;letter-spacing:-.03em}
+  .done h1{font-size:80px}
 }
 /* Phone keyboard open: keep question, writing and button all in reach */
 @media(max-height:480px){
   header{height:40px}
-  .langs h1{font-size:28px;line-height:32px}
+  .langs h1{font-size:30px;line-height:1}
   .pick button{height:52px}
   .page{padding:16px 20px 12px}
   .page h1{font-size:20px;line-height:26px}

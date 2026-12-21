@@ -98,8 +98,8 @@
       // shade at the halfway point reads as the back of the paper catching less light
       return el.animate([
         { transform: 'rotateX(0)', backgroundColor: '#FFFFFF' },
-        { backgroundColor: '#CDD9EC', offset: 0.45 },
-        { transform: 'rotateX(' + deg + 'deg)', backgroundColor: '#F6F8FB' }
+        { backgroundColor: '#DCCDB7', offset: 0.45 },
+        { transform: 'rotateX(' + deg + 'deg)', backgroundColor: '#F3EBDD' }
       ], { duration: 520, delay: delay, easing: 'cubic-bezier(.5,0,.2,1)', fill: 'both' }).finished;
     }
     setTimeout(function () { sheet.style.visibility = 'hidden'; }, 160);
