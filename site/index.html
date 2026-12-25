@@ -72,20 +72,7 @@ button:disabled{opacity:.35;cursor:default}
 {
 // Songs: stanzas are separated by a blank line; a stanza starting with * is the chorus.
 const S=[
-{id:"krychalky",l:"uk",t:"Кричалки",k:"",c:"Усі разом",x:`1. Мир у хату, сміху повно,
-2. Зло втекло, і слава Богу!
-3. Добрий вечір вам усім!
-4. Хай Господь освятить дім.
-5. Весь світ нині звеселився,
-
-*Бо Син Божий народився!
-
-Шановні господарі, наша молодь ще не все. Ми всі разом хочемо вас привітати:
-
-*З Різдвом Христовим!
-З Новим роком!
-Feliz Navidad!`},
-{id:"raduitesia",l:"uk",t:"Радуйтеся, усі люди",k:"",x:`Радуйтеся, усі люди!
+{id:"raduitesia",l:"uk",t:"Веселая вам новина",k:"",x:`Радуйтеся, усі люди!
 Радість з неба вам хай буде!
 
 *Веселая вам новина:
@@ -112,6 +99,19 @@ Feliz Navidad!`},
 *Веселая вам новина:
 Народила Діва Сина!
 Марія! Марія Господа Христа!`},
+{id:"krychalky",l:"uk",t:"Вступ (кричалки)",k:"",c:"Усі разом",x:`1. Мир у хату, сміху повно,
+2. Зло втекло, і слава Богу!
+3. Добрий вечір вам усім!
+4. Хай Господь освятить дім.
+5. Весь світ нині звеселився,
+
+*Бо Син Божий народився!
+
+Шановні господарі, наша молодь ще не все. Ми всі разом хочемо вас привітати:
+
+*З Різдвом Христовим!
+З Новим роком!
+Feliz Navidad!`},
 {id:"feliz",l:"en",t:"Feliz Navidad",k:"F#m",x:`Feliz Navidad (Feliz Navidad)
 Feliz Navidad (Feliz Navidad)
 Feliz Navidad (Feliz Navidad)
@@ -132,29 +132,10 @@ We wanna wish you a Merry Christmas
 We wanna wish you a Merry Christmas
 From the bottom of our hearts.
 
-Feliz Navidad (Feliz Navidad)
-Feliz Navidad (Feliz Navidad)
-Feliz Navidad (Feliz Navidad)
-Prospero Ano y Felicidad.
-
-Feliz Navidad (Feliz Navidad)
-Feliz Navidad (Feliz Navidad)
-Feliz Navidad (Feliz Navidad)
-Prospero Ano y Felicidad.
-
-We wanna wish you a Merry Christmas
-We wanna wish you a Merry Christmas
-We wanna wish you a Merry Christmas
-From the bottom of our hearts.
-
-We wanna wish you a Merry Christmas
-We wanna wish you a Merry Christmas
-We wanna wish you a Merry Christmas
-From the bottom of our hearts.
-
 Радій і співай! (Радій і співай!)
 Радій і співай! (Радій і співай!)
 Радій і співай! Христа-Спасителя ти прославляй!
+
 Радій і співай! (Радій і співай!)
 Радій і співай! (Радій і співай!)
 Радій і співай! Христа-Спасителя ти прославляй!
@@ -163,10 +144,43 @@ From the bottom of our hearts.
 Ми вас вітаєм з Різдвом Христовим!
 Ми вас вітаєм з Різдвом Христовим!
 Нам Бог Спасителя дав!
+
 Хай рік цей буде для вас щасливим!
 Хай рік цей буде для вас щасливим!
 Хай рік цей буде для вас щасливим!
-За все Ісуса прослав!`}
+За все Ісуса прослав!`},
+{id:"nyni",l:"uk",t:"Нині радість стала",k:"",x:`Нині радість стала,
+яка не бувала:
+Над вертепом зоря ясна
+світові засяла.
+
+Над вертепом зоря ясна
+світові засяла.
+
+Там Христос родився,
+з Діви воплотився,
+Як людина пеленками
+вбогими вповився.
+
+Як людина пеленками
+вбогими вповився.
+
+Ангели співають,
+Христа величають,
+Всім народам цю чудову
+новину звіщають.
+
+Всім народам цю чудову
+новину звіщають.
+
+Ми також співаймо,
+Христа величаємо
+
+Від Марії Рожденому
+хвалу й честь віддаймо!
+
+Від Марії Рожденому
+хвалу й честь віддаймо!`}
 ];
 const $=i=>document.getElementById(i);
 const get=k=>{try{return localStorage.getItem(k)}catch{return null}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
