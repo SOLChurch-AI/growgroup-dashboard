@@ -41,7 +41,7 @@ button:disabled{opacity:.35;cursor:default}
 .st{font-size:var(--fs);line-height:1.42;margin:0 0 1.15em;font-weight:500}
 .st span{display:block;padding-left:1em;text-indent:-1em}
 .ch{color:var(--ice)}
-.ch::before{content:attr(data-l);display:block;font-size:16px;font-weight:400}
+.ch::before,.who::before{content:attr(data-l);display:block;font-size:16px;font-weight:400}
 .dock{position:fixed;inset:auto 0 0;background:var(--deep);padding-block:10px calc(10px + env(safe-area-inset-bottom,0px))}
 .dock .w{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px}
 #next{background:var(--ink);color:var(--deep);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -99,14 +99,7 @@ const S=[
 *Веселая вам новина:
 Народила Діва Сина!
 Марія! Марія Господа Христа!`},
-{id:"krychalky",l:"uk",t:"Вступ (кричалки)",k:"",c:"Усі разом",x:`1. Мир у хату, сміху повно,
-2. Зло втекло, і слава Богу!
-3. Добрий вечір вам усім!
-4. Хай Господь освятить дім.
-5. Весь світ нині звеселився,
-
-*Бо Син Божий народився!
-
+{id:"vlad",l:"uk",t:"Влад і привітання",k:"",c:"Усі разом",x:`@Влад
 Шановні господарі, наша молодь ще не все. Ми всі разом хочемо вас привітати:
 
 *З Різдвом Христовим!
@@ -153,6 +146,13 @@ From the bottom of our hearts.
 бувайте здорові!
 І ми, і ви,
 і ваші діточки!`},
+{id:"krychalky",l:"uk",t:"Кричалки",k:"",c:"Усі разом",x:`1. Мир у хату, сміху повно,
+2. Зло втекло, і слава Богу!
+3. Добрий вечір вам усім!
+4. Хай Господь освятить дім.
+5. Весь світ нині звеселився,
+
+*Бо Син Божий народився!`},
 {id:"nyni",l:"uk",t:"Нині радість стала",k:"",x:`Нині радість стала,
 яка не бувала:
 Над вертепом зоря ясна
@@ -199,7 +199,7 @@ $('star').innerHTML=o}
 
 const shown=()=>S;
 function list(){
-  $('list').innerHTML=shown().map(s=>{const a=s.x.split('\n\n').find(v=>v[0]!=='*').split('\n')[0];return `<li><a class="row" href="#${s.id}"><b>${s.t}</b><span lang="${s.l}">${s.k?s.k+' · ':''}${a}</span></a></li>`}).join('');
+  $('list').innerHTML=shown().map(s=>{const a=s.x.split('\n\n').find(v=>v[0]!=='*').split('\n')[0].replace(/^@.*/,'Після першої пісні');return `<li><a class="row" href="#${s.id}"><b>${s.t}</b><span lang="${s.l}">${s.k?s.k+' · ':''}${a}</span></a></li>`}).join('');
 }
 function size(d){fs=Math.min(44,Math.max(18,fs+d));document.documentElement.style.setProperty('--fs',fs+'px');put('fs',fs);$('minus').disabled=fs<=18;$('plus').disabled=fs>=44}
 function route(){
@@ -209,7 +209,7 @@ function route(){
   if(!s){scrollTo(0,homeY);return}
   const L=shown();cur=L.indexOf(s);
   $('title').textContent=s.t;$('key').textContent=s.k&&'Тональність: '+s.k;$('key').hidden=!s.k;$('lyrics').lang=$('title').lang=s.l;
-  $('lyrics').innerHTML=s.x.split('\n\n').map(v=>{const c=v[0]==='*';return `<p class="st${c?' ch':''}"${c?` data-l="${s.c||(s.l==='uk'?'Приспів':'Chorus')}"`:''}>${v.slice(c?1:0).split('\n').map(r=>`<span>${r}</span>`).join('')}</p>`}).join('');
+  $('lyrics').innerHTML=s.x.split('\n\n').map(v=>{const c=v[0]==='*';if(v[0]==='@'){const n=v.indexOf('\n');return `<p class="st who" data-l="${v.slice(1,n)}">${v.slice(n+1)}</p>`}return `<p class="st${c?' ch':''}"${c?` data-l="${s.c||(s.l==='uk'?'Приспів':'Chorus')}"`:''}>${v.slice(c?1:0).split('\n').map(r=>`<span>${r}</span>`).join('')}</p>`}).join('');
   $('prev').disabled=cur===0;
   const n=L[cur+1];$('next').disabled=!n;$('next').textContent=n?'Далі: '+n.t:'Це остання пісня';
   scrollTo(0,0);$('title').focus({preventScroll:true});
