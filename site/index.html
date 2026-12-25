@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#8f1527">
+<meta property="og:title" content="SOL Youth Caroling">
+<meta property="og:description" content="Христос народився! Кричалки і слова пісень для коляди.">
+<style>:root{padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}</style>
+<title>SOL Youth Caroling</title>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;700&family=Yeseva+One&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#4a0a17;--deep:#32060f;--red:#8f1527;--ink:#fff6ee;--soft:#f0c4bd;--ice:#a9e3e6;--fs:24px}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 Commissioner,system-ui,sans-serif;overflow-x:clip}
+.in{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.w{max-width:860px;margin-inline:auto}
+h1,h2{font-family:"Yeseva One",Georgia,serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+button,.row{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button{min-height:48px;border:0;border-radius:12px;background:var(--red);padding:8px 18px;font-weight:700}
+:focus-visible{outline:3px solid var(--ice);outline-offset:2px}
+button:disabled{opacity:.35;cursor:default}
+.hero{background:var(--red);overflow:hidden}
+.hero .w{position:relative;min-height:300px;display:flex;flex-direction:column;justify-content:flex-end;padding-block:28px}
+.hero h1{font-size:clamp(38px,8vw,52px);max-width:6.5em;position:relative}
+.hero p{margin:12px 0 0;position:relative;font-size:18px;max-width:15em}
+.hero svg{position:absolute;right:-75px;top:-65px;width:270px;height:270px}
+@media(min-width:700px){.hero svg{right:0;top:-22px;width:330px;height:330px}}
+#list{list-style:none;margin:0;padding:12px 0 calc(40px + env(safe-area-inset-bottom,0px))}
+.row{display:block;text-decoration:none;padding:15px 0;border-bottom:1px solid #7b2533}
+.row b{display:block;font:400 23px/1.2 "Yeseva One",Georgia,serif}
+.row span{color:var(--soft);font-size:16px}
+.row:hover b{color:var(--ice)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);background:var(--deep);z-index:2}
+.bar .w{display:flex;gap:8px;padding-block:8px}
+.bar .back{margin-right:auto}
+#song .words{padding-block:28px 130px}
+#song h2{font-size:clamp(32px,7vw,44px);margin-bottom:10px}
+#key{color:var(--soft);margin:0}#lyrics{padding-top:16px}
+#song h2:focus{outline:0}
+.st{font-size:var(--fs);line-height:1.42;margin:0 0 1.15em;font-weight:500}
+.st span{display:block;padding-left:1em;text-indent:-1em}
+.ch{color:var(--ice)}
+.ch::before{content:attr(data-l);display:block;font-size:16px;font-weight:400}
+.dock{position:fixed;inset:auto 0 0;background:var(--deep);padding-block:10px calc(10px + env(safe-area-inset-bottom,0px))}
+.dock .w{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px}
+#next{background:var(--ink);color:var(--deep);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+</style></head>
+<body>
+
+<main id="home">
+  <header class="hero in"><div class="w">
+    <svg viewBox="0 0 330 330" aria-hidden="true" id="star"></svg>
+    <h1>SOL Youth Caroling</h1>
+    <p>Христос народився!<br>Славімо Його!</p>
+  </div></header>
+  <div class="in"><div class="w">
+    <ul id="list"></ul>
+  </div></div>
+</main>
+
+<main id="song" hidden>
+  <div class="bar in"><div class="w">
+    <button class="back" id="back">Усі пісні</button>
+    <button id="minus" aria-label="Менший текст">А−</button><button id="plus" aria-label="Більший текст">А+</button>
+  </div></div>
+  <article class="in"><div class="w words"><h2 id="title" tabindex="-1"></h2><p id="key"></p><div id="lyrics"></div></div></article>
+  <nav class="dock in" aria-label="Перехід між піснями"><div class="w"><button id="prev">Назад</button><button id="next"></button></div></nav>
+</main>
+
+<script>
+{
+// Songs: stanzas are separated by a blank line; a stanza starting with * is the chorus.
+const S=[
+{id:"krychalky",l:"uk",t:"Кричалки",k:"",c:"Усі разом",x:`1. Мир у хату, сміху повно,
+2. Зло втекло, і слава Богу!
+3. Добрий вечір вам усім!
+4. Хай Господь освятить дім.
+5. Весь світ нині звеселився,
+
+*Бо Син Божий народився!
+
+Шановні господарі, наша молодь ще не все. Ми всі разом хочемо вас привітати:
+
+*З Різдвом Христовим!
+З Новим роком!
+Feliz Navidad!`},
+{id:"raduitesia",l:"uk",t:"Радуйтеся, усі люди",k:"",x:`Радуйтеся, усі люди!
+Радість з неба вам хай буде!
+
+*Веселая вам новина:
+Народила Діва Сина!
+Марія! Марія Господа Христа!
+
+До ясел всі поспішаймо,
+Хвалу й честь Йому віддаймо!
+
+*Веселая вам новина:
+Народила Діва Сина!
+Марія! Марія Господа Христа!
+
+Будьмо щирі та багаті,
+На добро завжди завзяті!
+
+*Веселая вам новина:
+Народила Діва Сина!
+Марія! Марія Господа Христа!
+
+Радуйтеся, усі люди!
+Радість з неба вам хай буде!
+
+*Веселая вам новина:
+Народила Діва Сина!
+Марія! Марія Господа Христа!`},
+{id:"feliz",l:"en",t:"Feliz Navidad",k:"F#m",x:`Feliz Navidad (Feliz Navidad)
+Feliz Navidad (Feliz Navidad)
+Feliz Navidad (Feliz Navidad)
+Prospero Ano y Felicidad.
+
+Feliz Navidad (Feliz Navidad)
+Feliz Navidad (Feliz Navidad)
+Feliz Navidad (Feliz Navidad)
+Prospero Ano y Felicidad.
+
+We wanna wish you a Merry Christmas
+We wanna wish you a Merry Christmas
+We wanna wish you a Merry Christmas
+From the bottom of our hearts.
+
+We wanna wish you a Merry Christmas
+We wanna wish you a Merry Christmas
+We wanna wish you a Merry Christmas
+From the bottom of our hearts.
+
+Feliz Navidad (Feliz Navidad)
+Feliz Navidad (Feliz Navidad)
+Feliz Navidad (Feliz Navidad)
+Prospero Ano y Felicidad.
+
+Feliz Navidad (Feliz Navidad)
+Feliz Navidad (Feliz Navidad)
+Feliz Navidad (Feliz Navidad)
+Prospero Ano y Felicidad.
+
+We wanna wish you a Merry Christmas
+We wanna wish you a Merry Christmas
+We wanna wish you a Merry Christmas
+From the bottom of our hearts.
+
+We wanna wish you a Merry Christmas
+We wanna wish you a Merry Christmas
+We wanna wish you a Merry Christmas
+From the bottom of our hearts.
+
+Радій і співай! (Радій і співай!)
+Радій і співай! (Радій і співай!)
+Радій і співай! Христа-Спасителя ти прославляй!
+Радій і співай! (Радій і співай!)
+Радій і співай! (Радій і співай!)
+Радій і співай! Христа-Спасителя ти прославляй!
+
+Ми вас вітаєм з Різдвом Христовим!
+Ми вас вітаєм з Різдвом Христовим!
+Ми вас вітаєм з Різдвом Христовим!
+Нам Бог Спасителя дав!
+Хай рік цей буде для вас щасливим!
+Хай рік цей буде для вас щасливим!
+Хай рік цей буде для вас щасливим!
+За все Ісуса прослав!`}
+];
+const $=i=>document.getElementById(i);
+const get=k=>{try{return localStorage.getItem(k)}catch{return null}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
+let fs=+get('fs')||24,cur=-1,homeY=0;
+
+// eight-pointed carolers' star, each ray split into a lit and a shaded half
+{let o='';const c=165,p=(r,a)=>[c+r*Math.sin(a),c-r*Math.cos(a)].map(n=>n.toFixed(1)).join();
+for(let i=0;i<8;i++){const a=i*Math.PI/4,h=Math.PI/8,R=i%2?118:155;
+o+=`<path d="M${c},${c}L${p(62,a-h)}L${p(R,a)}Z" fill="${i%2?'#a9e3e6':'#fff6ee'}"/><path d="M${c},${c}L${p(62,a+h)}L${p(R,a)}Z" fill="${i%2?'#4fa7b0':'#e9b3a8'}"/>`}
+o+=`<circle cx="165" cy="165" r="40" fill="#4a0a17"/><circle cx="165" cy="165" r="32" fill="#f7c948"/><path d="M165 141v48M152 156h26" stroke="#4a0a17" stroke-width="7"/>`;
+$('star').innerHTML=o}
+
+const shown=()=>S;
+function list(){
+  $('list').innerHTML=shown().map(s=>{const a=s.x.split('\n\n').find(v=>v[0]!=='*').split('\n')[0];return `<li><a class="row" href="#${s.id}"><b>${s.t}</b><span lang="${s.l}">${s.k?s.k+' · ':''}${a}</span></a></li>`}).join('');
+}
+function size(d){fs=Math.min(44,Math.max(18,fs+d));document.documentElement.style.setProperty('--fs',fs+'px');put('fs',fs);$('minus').disabled=fs<=18;$('plus').disabled=fs>=44}
+function route(){
+  const s=S.find(s=>s.id===location.hash.slice(1));
+  if(s&&$('song').hidden)homeY=scrollY;
+  $('home').hidden=!!s;$('song').hidden=!s;
+  if(!s){scrollTo(0,homeY);return}
+  const L=shown();cur=L.indexOf(s);
+  $('title').textContent=s.t;$('key').textContent=s.k&&'Тональність: '+s.k;$('key').hidden=!s.k;$('lyrics').lang=$('title').lang=s.l;
+  $('lyrics').innerHTML=s.x.split('\n\n').map(v=>{const c=v[0]==='*';return `<p class="st${c?' ch':''}"${c?` data-l="${s.c||(s.l==='uk'?'Приспів':'Chorus')}"`:''}>${v.slice(c?1:0).split('\n').map(r=>`<span>${r}</span>`).join('')}</p>`}).join('');
+  $('prev').disabled=cur===0;
+  const n=L[cur+1];$('next').disabled=!n;$('next').textContent=n?'Далі: '+n.t:'Це остання пісня';
+  scrollTo(0,0);$('title').focus({preventScroll:true});
+}
+const go=d=>{const s=shown()[cur+d];if(s)location.hash=s.id};
+$('back').onclick=()=>{location.hash='songs'};
+$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
+$('minus').onclick=()=>size(-3);$('plus').onclick=()=>size(3);
+addEventListener('keydown',e=>{if($('song').hidden)return;if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
+addEventListener('hashchange',route);
+list();size(0);route();
+}
+</script>
+</body></html>
