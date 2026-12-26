@@ -36,6 +36,7 @@ button:disabled{opacity:.35;cursor:default}
 .bar .back{margin-right:auto}
 #song .words{padding-block:28px 130px}
 #song h2{font-size:clamp(32px,7vw,44px);margin-bottom:10px}
+#note{font-size:18px;font-weight:500;margin:0 0 4px}.tr{color:var(--soft);font-weight:400}
 #key{color:var(--soft);margin:0}#lyrics{padding-top:16px}
 #song h2:focus{outline:0}
 .st{font-size:var(--fs);line-height:1.42;margin:0 0 1.15em;font-weight:500}
@@ -61,10 +62,10 @@ button:disabled{opacity:.35;cursor:default}
 
 <main id="song" hidden>
   <div class="bar in"><div class="w">
-    <button class="back" id="back">Усі пісні</button>
+    <button class="back" id="back">Увесь план</button>
     <button id="minus" aria-label="Менший текст">А−</button><button id="plus" aria-label="Більший текст">А+</button>
   </div></div>
-  <article class="in"><div class="w words"><h2 id="title" tabindex="-1"></h2><p id="key"></p><div id="lyrics"></div></div></article>
+  <article class="in"><div class="w words"><h2 id="title" tabindex="-1"></h2><p id="note" lang="en"></p><p id="key"></p><div id="lyrics"></div></div></article>
   <nav class="dock in" aria-label="Перехід між піснями"><div class="w"><button id="prev">Назад</button><button id="next"></button></div></nav>
 </main>
 
@@ -72,7 +73,39 @@ button:disabled{opacity:.35;cursor:default}
 {
 // Songs: stanzas are separated by a blank line; a stanza starting with * is the chorus.
 const S=[
-{id:"raduitesia",l:"uk",t:"Веселая вам новина",k:"",x:`Радуйтеся, усі люди!
+{id:"nyni",l:"uk",n:"Walking in: musicians play, and we all sing «Nyni radist stala».",t:"Нині радість стала",k:"",x:`Нині радість стала,
+яка не бувала:
+Над вертепом зоря ясна
+світові засяла.
+
+Над вертепом зоря ясна
+світові засяла.
+
+Там Христос родився,
+з Діви воплотився,
+Як людина пеленками
+вбогими вповився.
+
+Як людина пеленками
+вбогими вповився.
+
+Ангели співають,
+Христа величають,
+Всім народам цю чудову
+новину звіщають.
+
+Всім народам цю чудову
+новину звіщають.
+
+Ми також співаймо,
+Христа величаємо
+
+Від Марії Рожденому
+хвалу й честь віддаймо!
+
+Від Марії Рожденому
+хвалу й честь віддаймо!`},
+{id:"raduitesia",l:"uk",n:"Inside: musicians go straight into «Vesela vam novyna», and we all sing.",t:"Весела вам новина",k:"",x:`Радуйтеся, усі люди!
 Радість з неба вам хай буде!
 
 *Веселая вам новина:
@@ -99,13 +132,13 @@ const S=[
 *Веселая вам новина:
 Народила Діва Сина!
 Марія! Марія Господа Христа!`},
-{id:"vlad",l:"uk",t:"Влад і привітання",k:"",c:"Усі разом",x:`@Влад
+{id:"vlad",l:"uk",n:"Vladik says his part.",t:"Speech: Vladik",k:"",c:"All together",x:`@Vladik
 Шановні господарі, наша молодь ще не все. Ми всі разом хочемо вас привітати:
 
 *З Різдвом Христовим!
 З Новим роком!
 Feliz Navidad!`},
-{id:"feliz",l:"en",t:"Feliz Navidad",k:"F#m",x:`Feliz Navidad (Feliz Navidad)
+{id:"feliz",l:"en",n:"Right after the speech, we all sing.",t:"Feliz Navidad",k:"F#m",x:`Feliz Navidad (Feliz Navidad)
 Feliz Navidad (Feliz Navidad)
 Feliz Navidad (Feliz Navidad)
 Prospero Ano y Felicidad.
@@ -142,49 +175,23 @@ From the bottom of our hearts.
 Хай рік цей буде для вас щасливим!
 Хай рік цей буде для вас щасливим!
 За все Ісуса прослав!`},
-{id:"krychalky",l:"uk",t:"Кричалки",k:"",c:"Усі разом",x:`1. Мир у хату, сміху повно,
+{id:"krychalky",l:"uk",n:"We shout it line by line, with the last line all together.",t:"Poem",k:"",c:"All together",x:`1. Мир у хату, сміху повно,
 2. Зло втекло, і слава Богу!
 3. Добрий вечір вам усім!
 4. Хай Господь освятить дім.
 5. Весь світ нині звеселився,
 
 *Бо Син Божий народився!`},
-{id:"proshchannia",l:"uk",t:"Прощання",k:"",x:`А на цьому слові
+{id:"proshchannia",l:"uk",n:"All together.",t:"Closing",k:"",c:"All together",x:`*А на цьому слові
 бувайте здорові!
-І ми, і ви,
-і ваші діточки!`},
-{id:"nyni",l:"uk",t:"Нині радість стала",k:"",x:`Нині радість стала,
-яка не бувала:
-Над вертепом зоря ясна
-світові засяла.
+І ви, і ми,
+і ваші діточки!
 
-Над вертепом зоря ясна
-світові засяла.
-
-Там Христос родився,
-з Діви воплотився,
-Як людина пеленками
-вбогими вповився.
-
-Як людина пеленками
-вбогими вповився.
-
-Ангели співають,
-Христа величають,
-Всім народам цю чудову
-новину звіщають.
-
-Всім народам цю чудову
-новину звіщають.
-
-Ми також співаймо,
-Христа величаємо
-
-Від Марії Рожденому
-хвалу й честь віддаймо!
-
-Від Марії Рожденому
-хвалу й честь віддаймо!`}
+~A na tsomu slovi
+buvaite zdorovi!
+I vy, i my,
+i vashi ditochky!`},
+{id:"viva",l:"en",n:"Musicians play «Viva la Vida» (no singing) while everyone heads out.",t:"Walking out",k:"",x:``}
 ];
 const $=i=>document.getElementById(i);
 const get=k=>{try{return localStorage.getItem(k)}catch{return null}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
@@ -199,7 +206,7 @@ $('star').innerHTML=o}
 
 const shown=()=>S;
 function list(){
-  $('list').innerHTML=shown().map(s=>{const a=s.x.split('\n\n').find(v=>v[0]!=='*').split('\n')[0].replace(/^@.*/,'Після першої пісні');return `<li><a class="row" href="#${s.id}"><b>${s.t}</b><span lang="${s.l}">${s.k?s.k+' · ':''}${a}</span></a></li>`}).join('');
+  $('list').innerHTML=shown().map((s,i)=>`<li><a class="row" href="#${s.id}"><b>${i+1}. ${s.t}</b><span lang="en">${s.n}</span></a></li>`).join('');
 }
 function size(d){fs=Math.min(44,Math.max(18,fs+d));document.documentElement.style.setProperty('--fs',fs+'px');put('fs',fs);$('minus').disabled=fs<=18;$('plus').disabled=fs>=44}
 function route(){
@@ -208,10 +215,10 @@ function route(){
   $('home').hidden=!!s;$('song').hidden=!s;
   if(!s){scrollTo(0,homeY);return}
   const L=shown();cur=L.indexOf(s);
-  $('title').textContent=s.t;$('key').textContent=s.k&&'Тональність: '+s.k;$('key').hidden=!s.k;$('lyrics').lang=$('title').lang=s.l;
-  $('lyrics').innerHTML=s.x.split('\n\n').map(v=>{const c=v[0]==='*';if(v[0]==='@'){const n=v.indexOf('\n');return `<p class="st who" data-l="${v.slice(1,n)}">${v.slice(n+1)}</p>`}return `<p class="st${c?' ch':''}"${c?` data-l="${s.c||(s.l==='uk'?'Приспів':'Chorus')}"`:''}>${v.slice(c?1:0).split('\n').map(r=>`<span>${r}</span>`).join('')}</p>`}).join('');
+  $('title').textContent=cur+1+'. '+s.t;$('note').textContent=s.n;$('key').textContent=s.k&&'Тональність: '+s.k;$('key').hidden=!s.k;$('lyrics').lang=$('title').lang=s.l;
+  $('lyrics').innerHTML=s.x&&s.x.split('\n\n').map(v=>{const c=v[0]==='*';if(v[0]==='~')return `<p class="st tr" lang="uk-Latn">${v.slice(1).split('\n').map(r=>`<span>${r}</span>`).join('')}</p>`;if(v[0]==='@'){const n=v.indexOf('\n');return `<p class="st who" data-l="${v.slice(1,n)}">${v.slice(n+1)}</p>`}return `<p class="st${c?' ch':''}"${c?` data-l="${s.c||(s.l==='uk'?'Приспів':'Chorus')}"`:''}>${v.slice(c?1:0).split('\n').map(r=>`<span>${r}</span>`).join('')}</p>`}).join('');
   $('prev').disabled=cur===0;
-  const n=L[cur+1];$('next').disabled=!n;$('next').textContent=n?'Далі: '+n.t:'Це остання пісня';
+  const n=L[cur+1];$('next').disabled=!n;$('next').textContent=n?'Далі: '+n.t:'Кінець плану';
   scrollTo(0,0);$('title').focus({preventScroll:true});
 }
 const go=d=>{const s=shown()[cur+d];if(s)location.hash=s.id};
